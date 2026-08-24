@@ -14,4 +14,7 @@ func TestTaskBugfixGopherLua001SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "cd.pc--") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "cd.pc++") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

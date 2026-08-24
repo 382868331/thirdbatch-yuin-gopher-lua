@@ -293,7 +293,7 @@ func (cd *codeStore) Last() uint32 {
 }
 
 func (cd *codeStore) Pop() {
-	cd.pc++
+	cd.pc--
 } /* }}} Code */
 
 /* {{{ VarNamePool */
