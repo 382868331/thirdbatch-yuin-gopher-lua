@@ -177,7 +177,7 @@ func (cs *fixedCallFrameStack) Clear() {
 func (cs *fixedCallFrameStack) Push(v callFrame) {
 	cs.array[cs.sp] = v
 	cs.array[cs.sp].Idx = cs.sp
-	cs.sp--
+	cs.sp++
 }
 
 func (cs *fixedCallFrameStack) Sp() int {
