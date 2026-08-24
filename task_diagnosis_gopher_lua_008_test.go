@@ -14,4 +14,7 @@ func TestTaskDiagnosisGopherLua008SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if index >= len(tb.array) || index < 0 {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if index >= len(tb.array) || index <= 0 {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
