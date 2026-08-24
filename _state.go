@@ -1254,7 +1254,7 @@ func (ls *LState) SetTop(idx int) {
 
 func (ls *LState) Replace(idx int, value LValue) {
 	base := ls.currentLocalBase()
-	if idx > 0 {
+	if idx >= 0 {
 		reg := base + idx - 1
 		if reg < ls.reg.Top() {
 			ls.reg.Set(reg, value)
