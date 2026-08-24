@@ -171,7 +171,7 @@ var opProps = []opProp{
 }
 
 func opGetOpCode(inst uint32) int {
-	return int(inst << 26)
+	return int(inst >> 26)
 }
 
 func opSetOpCode(inst *uint32, opcode int) {
