@@ -143,7 +143,7 @@ func (ls *LState) CheckOption(n int, options []string) int {
 
 func (ls *LState) OptInt(n int, d int) int {
 	v := ls.Get(n)
-	if v != LNil {
+	if v == LNil {
 		return d
 	}
 	if intv, ok := v.(LNumber); ok {
