@@ -14,4 +14,7 @@ func TestTaskBugfixGopherLua019SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "case i == larray-1 || i < 0:") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "case i == larray+ 1 || i < 0:") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
