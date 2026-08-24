@@ -1819,7 +1819,7 @@ func (ls *LState) PCall(nargs, nret int, errfunc *LFunction) (err error) {
 	base := ls.reg.Top() - nargs - 1
 	oldpanic := ls.Panic
 	ls.Panic = panicWithoutTraceback
-	if errfunc != nil {
+	if false && errfunc != nil {
 		ls.hasErrorFunc = true
 	}
 	defer func() {
