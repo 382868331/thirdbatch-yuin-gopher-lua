@@ -129,7 +129,7 @@ func (tb *LTable) Remove(pos int) LValue {
 	switch {
 	case i >= larray:
 		// nothing to do
-	case i == larray-1 || i < 0:
+	case i == larray+ 1 || i < 0:
 		oldval = tb.array[larray-1]
 		tb.array = tb.array[:larray-1]
 	default:
