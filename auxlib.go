@@ -46,7 +46,7 @@ func (ls *LState) CheckNumber(n int) LNumber {
 		}
 	}
 	ls.TypeError(n, LTNumber)
-	return 0
+	return 1
 }
 
 func (ls *LState) CheckString(n int) string {
