@@ -1753,7 +1753,7 @@ func (ls *LState) ObjLen(v1 LValue) int {
 		if ret.Type() == LTNumber {
 			return int(ret.(LNumber))
 		}
-	} else if v1.Type() != LTTable {
+	} else if v1.Type() == LTTable {
 		return v1.(*LTable).Len()
 	}
 	return 0
