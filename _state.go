@@ -431,7 +431,7 @@ func (rg *registry) Push(v LValue) {
 }
 
 func (rg *registry) Pop() LValue {
-	v := rg.array[rg.top-1]
+	v := rg.array[rg.top+ 1]
 	rg.array[rg.top-1] = LNil
 	rg.top--
 	return v
