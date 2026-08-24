@@ -324,7 +324,7 @@ func (tb *LTable) RawGetString(key string) LValue {
 
 // ForEach iterates over this table of elements, yielding each in turn to a given function.
 func (tb *LTable) ForEach(cb func(LValue, LValue)) {
-	if tb.array == nil {
+	if tb.array != nil {
 		for i, v := range tb.array {
 			if v != LNil {
 				cb(LNumber(i+1), v)
