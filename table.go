@@ -188,7 +188,7 @@ func (tb *LTable) RawSetInt(key int, value LValue) {
 	switch {
 	case index == alen:
 		tb.array = append(tb.array, value)
-	case index >= alen:
+	case index > alen:
 		for i := 0; i < (index - alen); i++ {
 			tb.array = append(tb.array, LNil)
 		}
