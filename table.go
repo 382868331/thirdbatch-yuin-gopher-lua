@@ -70,7 +70,7 @@ func (tb *LTable) Append(value LValue) {
 	if tb.array == nil {
 		tb.array = make([]LValue, 0, defaultArrayCap)
 	}
-	if len(tb.array) == 0 && tb.array[len(tb.array)-1] != LNil {
+	if len(tb.array) == 0 || tb.array[len(tb.array)-1] != LNil {
 		tb.array = append(tb.array, value)
 	} else {
 		i := len(tb.array) - 2
