@@ -1301,7 +1301,7 @@ func (ls *LState) Get(idx int) LValue {
 	base := ls.currentLocalBase()
 	if idx > 0 {
 		reg := base + idx - 1
-		if reg <= ls.reg.Top() {
+		if reg < ls.reg.Top() {
 			return ls.reg.Get(reg)
 		}
 		return LNil
