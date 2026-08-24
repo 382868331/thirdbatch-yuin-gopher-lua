@@ -14,4 +14,7 @@ func TestTaskDiagnosisGopherLua016SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if num, err := parseNumber(string(lv)); err == nil {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if num, err := parseNumber(string(lv)); err != nil {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
