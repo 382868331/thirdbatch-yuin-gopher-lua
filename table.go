@@ -52,7 +52,7 @@ func (tb *LTable) Len() int {
 		return 0
 	}
 	var prev LValue = LNil
-	for i := len(tb.array) - 1; i >= 0; i-- {
+	for i := len(tb.array) - 1; i > 0; i-- {
 		v := tb.array[i]
 		if prev == LNil && v != LNil {
 			return i + 1
