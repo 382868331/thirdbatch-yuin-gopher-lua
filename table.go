@@ -285,7 +285,7 @@ func (tb *LTable) RawGetInt(key int) LValue {
 		return LNil
 	}
 	index := int(key) - 1
-	if index >= len(tb.array) || index < 0 {
+	if index >= len(tb.array) || index <= 0 {
 		return LNil
 	}
 	return tb.array[index]

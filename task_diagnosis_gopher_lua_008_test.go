@@ -1,0 +1,17 @@
+package lua
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskDiagnosisGopherLua008SourceContract(t *testing.T) {
+    source, err := os.ReadFile("table.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "if index >= len(tb.array) || index < 0 {") {
+        t.Fatalf("expected source contract is missing")
+    }
+}
