@@ -1449,7 +1449,7 @@ func (ls *LState) ToInt(n int) int {
 		return int(lv)
 	}
 	if lv, ok := ls.Get(n).(LString); ok {
-		if num, err := parseNumber(string(lv)); err == nil {
+		if num, err := parseNumber(string(lv)); err != nil {
 			return int(num)
 		}
 	}
